@@ -1,0 +1,110 @@
+.ranking-link, .region-switch a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.ranking-link { padding: 8px 10px; color: var(--text); border-radius: 9px; }
+.ranking-link svg { color: var(--green); }
+.ranking-link:hover, .region-switch a:hover { background: var(--hover); }
+.app.ranking-view { grid-template-columns: minmax(0, 1fr); }
+.rankings { width: min(100%, 1480px); margin: 0 auto; padding: 0 var(--gutter); }
+.ranking-heading { margin: 38px 0 25px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.ranking-heading h1 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; font-weight: 650; letter-spacing: -.04em; }
+.ranking-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; margin-top: 9px; font-size: 12px; }
+.ranking-meta span { padding-left: 12px; border-left: 1px solid var(--border); }
+.ranking-meta a:hover { text-decoration: underline; }
+.region-switch { display: flex; gap: 3px; border-radius: 12px; background: var(--surface); padding: 4px; border: 1px solid var(--border); }
+.region-switch a { padding: 8px 18px; border-radius: 8px; color: var(--muted); }
+.region-switch [aria-current=page] { background: var(--tint); color: var(--green); }
+.ranking-table { width: 100%; text-align: right; border-collapse: separate; border-spacing: 0; font-size: 14px; font-weight: 520; }
+.ranking-table th, .ranking-table td { padding: 0 14px; vertical-align: middle; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ranking-table thead th { height: 45px; font-size: 12px; font-weight: 510; color: var(--muted); background: var(--surface); position: sticky; top: var(--nav); z-index: 1; }
+.ranking-table thead th:first-child { border-top-left-radius: 10px; }
+.ranking-table thead th:last-child { border-top-right-radius: 10px; }
+.ranking-table thead button { display: inline-flex; gap: 5px; align-items: center; height: 44px; }
+.ranking-table thead button:hover, .ranking-table thead th:not([aria-sort=none]) button { color: var(--text); }
+.ranking-table thead svg { color: var(--green); }
+.ranking-table tbody tr[data-listed=true] { cursor: pointer; }
+.ranking-table tbody tr[data-listed=true]:hover, .ranking-table tbody tr:focus-within { background: var(--surface); }
+.ranking-table tbody td { height: 68px; }
+.ranking-table .rank-number { text-align: center; width: 4%; font-size: 12px; }
+.ranking-table .rank-name { text-align: left; width: 27%; }
+.rank-company { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; }
+.rank-company .stock-logo { width: 34px; height: 34px; }
+.rank-identity { display: flex; flex-direction: column; white-space: normal; }
+.rank-identity strong { font-weight: 600; letter-spacing: -.2px; }
+.ranking-table small { display: block; font-size: 12px; color: var(--muted); font-weight: 440; margin-top: 2px; }
+.rank-marketCap { width: 16%; }
+.cap-track { display: block; max-width: 120px; height: 3px; background: var(--border); border-radius: 3px; margin: 7px 0 0 auto; }
+.cap-track i { display: block; height: 100%; border-radius: inherit; background: var(--green); opacity: .8; }
+.rank-close { width: 13%; }
+.rank-daily { width: 11%; }
+.rank-trend { width: 18%; }
+.rank-chart { display: flex; align-items: center; justify-content: end; gap: 8px; }
+.rank-chart > span:last-child { min-width: 77px; }
+.rank-chart svg { width: 70px; height: 32px; }
+.rank-save { width: 5%; }
+.rank-save button { margin-left: auto; }
+.ranking-loading { text-align: center; padding: 65px 0; }
+.ranking-notes { font-size: 12px; padding: 20px 0 34px; line-height: 1.7; }
+.ranking-sort-mobile, .ranking-table .rank-change-mobile, .cap-short { display: none; }
+@media (max-width: 1100px) {
+  .top-actions:has(.ranking-link) { gap: 10px; }
+  .ranking-table th, .ranking-table td { padding: 0 9px; }
+  .rank-chart svg { width: 52px; }
+  .rank-company { gap: 9px; }
+  .cap-long { display: none; }
+  .cap-short { display: inline; }
+}
+@media (max-width: 930px) {
+  .rank-chart svg { display: none; }
+  .ranking-table { font-size: 13px; }
+  .ranking-table .rank-name { width: auto; }
+  .ranking-table .rank-trend { width: auto; }
+  .ranking-meta { font-size: 11px; gap: 3px 7px; }
+  .ranking-meta span { padding-left: 7px; }
+}
+@media (max-width: 760px) {
+  .ranking-heading { margin: 24px 0 16px; flex-wrap: wrap; }
+  .rank-trend, .rank-volume, .rank-daily, .ranking-table .rank-eur { display: none; }
+  .ranking-table .rank-change-mobile { display: block; }
+  .ranking-table .rank-name { width: 42%; }
+  .rank-marketCap { width: 24%; }
+  .rank-close { width: 22%; }
+  .ranking-sort-mobile, .ranking-sort-mobile label, .ranking-sort-mobile button { display: flex; align-items: center; }
+  .ranking-sort-mobile { gap: 8px; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+  .ranking-sort-mobile select { appearance: none; color: var(--text); background: var(--bg); margin-left: 6px; padding-right: 17px; }
+  .ranking-sort-mobile label svg { margin-left: -16px; pointer-events: none; }
+  .ranking-sort-mobile button { width: 32px; height: 32px; justify-content: center; border-radius: 8px; background: var(--raised); }
+}
+@media (max-width: 640px) {
+  .app .top-actions:has(.ranking-link) { gap: 4px; }
+  .ranking-link { padding: 7px 5px; font-size: 12px; gap: 4px; }
+  .ranking-link span, .ranking-link .lucide-trophy { display: none; }
+  .app .topbar .search { margin: 0 5px; }
+  .ranking-link svg { width: 21px; }
+  .rankings { padding: 0 10px; }
+  .ranking-heading, .ranking-sort-mobile { padding-inline: 5px; }
+  .ranking-heading h1 { font-size: 21px; }
+  .ranking-meta span:last-child { padding: 0; border: none; width: 100%; }
+  .ranking-table th, .ranking-table td { padding: 0 5px; }
+  .ranking-table .rank-number { padding-inline: 2px; }
+  .rank-company .stock-logo { width: 26px; height: 26px; }
+  .rank-company { gap: 7px; }
+  .ranking-table, .ranking-table thead th { font-size: 12px; }
+  .ranking-table small { font-size: 11px; }
+  .ranking-table tbody td { height: 62px; }
+  .rank-save button { width: 26px; }
+  .ranking-table .rank-save { padding-inline: 1px; }
+}
+@media (max-width: 475px) {
+  .rank-company .stock-logo, .ranking-table thead svg { display: none; }
+  .ranking-table .rank-name { width: auto; }
+  .rank-identity { overflow-wrap: anywhere; }
+  .ranking-table thead th { font-size: 11px; }
+  .ranking-table .rank-close { width: 24%; }
+}
